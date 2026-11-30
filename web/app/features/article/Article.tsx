@@ -132,7 +132,7 @@ export const Article = ({ post, today }: ArticleProps) => {
         {post.type === 'video' && post.embedUrl && (
           <VimeoBlock video={{ src: post.embedUrl, title: post.title ?? 'video' }} />
         )}
-        {post.coverImage && !post.coverImage.hideFromPost && (
+        {post.type !== 'podcast' && post.coverImage && !post.coverImage.hideFromPost && (
           <div className="mb-7">
             <Nisselue>
               {post.coverImage.asset ? (
