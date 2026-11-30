@@ -1,6 +1,8 @@
 import { BiBook } from 'react-icons/bi'
 import { defineType } from 'sanity'
 
+import { toSpotifyEmbedUrl } from '../../../utils/embed'
+
 const post = defineType({
   title: 'Innlegg',
   name: 'post',
@@ -94,6 +96,10 @@ const post = defineType({
           }
           if (postType === 'video' && !url?.startsWith('https://player.vimeo.com')) {
             return 'Bruk embed-URL, ikke vanlig URL. Den skal starte med player.vimeo.com/video'
+          }
+          const spotifyEmbedUrl = url ? toSpotifyEmbedUrl(url) : null
+          if (spotifyEmbedUrl) {
+            return `Bruk embed-URL, ikke vanlig Spotify-lenke: ${spotifyEmbedUrl}`
           }
           return true
         }),

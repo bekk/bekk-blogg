@@ -1,3 +1,4 @@
+import { toEmbedUrl } from 'utils/embed'
 import { isAllowedEmbedHost } from 'utils/security'
 
 import { TextLink } from '~/components/TextLink'
@@ -9,7 +10,7 @@ type IframeBlockProps = {
 export const IframeBlock = ({ iframe }: IframeBlockProps) => {
   let url: URL
   try {
-    url = new URL(iframe.src ?? '')
+    url = new URL(toEmbedUrl(iframe.src ?? ''))
   } catch {
     return null
   }
