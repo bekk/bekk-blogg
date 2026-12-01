@@ -64,25 +64,6 @@ const FunnetVarsel = () => {
   )
 }
 
-/** Når man går fra fanen, savner vi deg. Egget telles når man kommer tilbake, så man faktisk ser varselet. */
-const useFanetittel = () => {
-  useEffect(() => {
-    let lagretTittel: string | null = null
-    const onSynlighet = () => {
-      if (document.visibilityState === 'hidden') {
-        lagretTittel = document.title
-        document.title = new Date().getHours() >= 18 ? 'Nissen savner deg 🎅' : 'Kom tilbake! 🥺'
-      } else if (lagretTittel !== null) {
-        document.title = lagretTittel
-        lagretTittel = null
-        finnEgg('fanetittel')
-      }
-    }
-    document.addEventListener('visibilitychange', onSynlighet)
-    return () => document.removeEventListener('visibilitychange', onSynlighet)
-  }, [])
-}
-
 /** Klokka 13.37 blinker det et lite «1337» øverst på siden */
 const Leet = () => {
   const [leet, setLeet] = useState(false)
@@ -180,7 +161,6 @@ export const JuleEgg = () => {
     finnEgg('sprakmodell')
   })
 
-  useFanetittel()
   useGlitterstjerne()
 
   return (
