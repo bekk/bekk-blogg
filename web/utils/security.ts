@@ -104,10 +104,11 @@ export function generateSecurityHeaders({ studio = false }: { studio?: boolean }
     'Cross-Origin-Resource-Policy': 'same-origin',
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
     'Permissions-Policy': [
-      'accelerometer=()',
+      // Snøfallet lytter på `devicemotion` (rist telefonen), som krever accelerometer og gyroskop
+      'accelerometer=(self)',
       'camera=()',
       'geolocation=()',
-      'gyroscope=()',
+      'gyroscope=(self)',
       'magnetometer=()',
       'microphone=()',
       'payment=()',

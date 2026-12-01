@@ -1,4 +1,4 @@
-import { toEmbedUrl } from 'utils/embed'
+import { EMBED_ALLOW, toEmbedUrl } from 'utils/embed'
 import { isAllowedEmbedHost } from 'utils/security'
 
 import { TextLink } from '~/components/TextLink'
@@ -34,6 +34,7 @@ export const IframeBlock = ({ iframe }: IframeBlockProps) => {
       height={iframe.height ?? 400}
       style={{ width: '100%' }}
       loading="lazy"
+      allow={EMBED_ALLOW}
       allowFullScreen
     />
   )
