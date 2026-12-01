@@ -31,3 +31,9 @@ export function toSpotifyEmbedUrl(src: string): string | null {
 export function toEmbedUrl(src: string): string {
   return toSpotifyEmbedUrl(src) ?? src
 }
+
+/**
+ * `allow`-attributtet for innebygde spillere. Uten `encrypted-media` får Spotify ikke bruke DRM,
+ * og spiller da bare av 30 sekunders forhåndsvisning.
+ */
+export const EMBED_ALLOW = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
