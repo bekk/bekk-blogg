@@ -40,7 +40,6 @@ export const ALLE_EGG = [
     tittel: 'Lille julaften på skjermen',
     hint: 'Hvordan ser storskjermen ut dagen før julaften?',
   },
-  { id: 'fanetittel', emoji: '🥺', tittel: 'Fanetittelen', hint: 'Gå fra oss en liten stund.' },
   {
     id: 'risting',
     emoji: '📳',
@@ -73,7 +72,6 @@ export const ALLE_EGG = [
     emoji: '🏆',
     tittel: 'Dagens leser',
     hint: 'Les alt fra én dag, fra start til slutt.',
-    bonus: true,
   },
   {
     id: 'snokanon',

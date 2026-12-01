@@ -137,10 +137,6 @@ const forklaringer = (year: number): Record<EggId, { hvor: ReactNode; hvordan: R
     ),
     hvordan: 'Lille julaften snør det på storskjermen hele dagen. Med lenken kan du se det på forhånd.',
   },
-  fanetittel: {
-    hvor: 'Alle sider',
-    hvordan: 'Bytt til en annen fane og se på fanetittelen. Kom tilbake, så teller det.',
-  },
   risting: {
     hvor: 'Alle sider',
     hvordan: (
