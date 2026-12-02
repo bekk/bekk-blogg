@@ -1,6 +1,8 @@
 import DocumentsPane from 'sanity-plugin-documents-pane'
+import { Iframe } from 'sanity-plugin-iframe-pane'
 import type { DefaultDocumentNodeResolver } from 'sanity/structure'
 
+import { getPostPreviewPath } from '../previewPath'
 import { ReviewView } from './ReviewView'
 
 export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) => {
@@ -33,12 +35,18 @@ export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType
       return S.document().views([
         S.view.form(),
         S.view
-          .component(DocumentsPane)
+          .component(Iframe)
           .options({
-            query: `*[_type == "postSummary" && references($id)]`,
-            params: { id: `_id` },
+            url: {
+              // Studioet og nettsiden har samme origin
+              origin: 'same-origin',
+              preview: (doc: Parameters<typeof getPostPreviewPath>[0] | null) =>
+                doc ? getPostPreviewPath(doc) : new Error('Innlegget er ikke lagret ennå'),
+              draftMode: '/resource/preview',
+            },
+            reload: { button: true },
           })
-          .title('Kort fortalt (AI)'),
+          .title('Forhåndsvisning'),
         S.view.component(ReviewView).title('Tilbakemelding (AI)'),
       ])
     default:

@@ -145,6 +145,8 @@ export const POST_SEARCH_PROJECTION = groq`{
   podcastLength,
 }`
 export const POST_BY_SLUG = defineQuery(`*[_type == "post" && slug.current == $slug][0]${POST_PROJECTION}`)
+// Brukes av forhåndsvisningen, så innlegg uten dato eller slug også kan vises
+export const POST_BY_ID = defineQuery(`*[_type == "post" && _id == $id][0]${POST_PROJECTION}`)
 export const POSTS_BY_YEAR_AND_DATE = defineQuery(
   `*[_type == "post" && availableFrom == $date && (length(string::split(pt::text(content), ' ')) > 0 || podcastLength != null)] | order(priority desc) ${POST_PREVIEW_PROJECTION}`
 )
