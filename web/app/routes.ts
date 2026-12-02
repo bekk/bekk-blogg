@@ -7,6 +7,8 @@ export default [
   route('kategori/:tag', 'routes/kategori.$tag.tsx'),
   route('kategori', 'routes/kategori.tsx'),
   route('forfatter/:name', 'routes/forfatter.$name.tsx'),
+  // Forhåndsvisning av innlegg via id, for utkast som mangler dato eller slug
+  route('post/forhandsvisning/:id', 'routes/post.forhandsvisning.$id.tsx'),
   route('post/:year', 'routes/post.$year.tsx'),
   route('post/:year/:date', 'routes/post.$year.$date.tsx'),
   // Må stå før artikkelruten, siden `:slug` ellers også matcher `.md`

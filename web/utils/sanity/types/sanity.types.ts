@@ -1037,6 +1037,213 @@ export type POST_BY_SLUG_RESULT = {
 } | null
 
 // Source: ../utils/sanity/queries/postQueries.ts
+// Variable: POST_BY_ID
+// Query: *[_type == "post" && _id == $id][0]{  _id,  _type,  _createdAt,  _updatedAt,  _rev,  type,  language,  embedUrl,  podcastLength,  title,  slug,  canonicalUrl,  description,  previewText,  availableFrom,  keywords,  points,  "wordCount": length(string::split(pt::text(content), ' ')),  content[] {    ...,    _type == 'imageWithMetadata' => {      ...,      asset->{        _id,        url,        metadata {          dimensions {            aspectRatio,            width,            height          }        }      }    }  },  priority,  // Forhåndsgenerert opplesning, se utils/tts. Mangler den, vises ikke avspilleren.  "audioUrl": *[_type == "postAudio" && _id == "audio-" + ^._id][0].audio.asset->url,    authors[]->{    _id,    _type,    _createdAt,    _updatedAt,    _rev,    fullName,    slug,    companyName,    profilePicture,    socialMediaLinks  },    coverImage {  _type,  asset->{    _id,    _type,    url,    metadata {      dimensions {        aspectRatio,        width,        height      }    }  },  hotspot,  crop,  src,  alt,  hideFromPost},  tags[]->{    _id,    slug,    name  },  relatedLinks,  series->{    _id,     title,     description,    slug,    shouldListNonPublishedContent,    // Uåpnede poster tas bare med hvis serien skal vise dem, og aldri med slug    "posts": *[      _type == "post" &&      references(^._id) &&      (availableFrom <= $today || ^.shouldListNonPublishedContent == true)    ] | order(availableFrom asc) {      _id,      title,      availableFrom,      "slug": select(availableFrom <= $today => slug),      "isAvailable": availableFrom <= $today    }  },  // Alle postene samme dag, med samme filter som dagssiden. Brukes til kudos for å ha lest alt fra én dag.  "sameDayPostIds": *[    _type == "post" &&    availableFrom == ^.availableFrom &&    (length(string::split(pt::text(content), ' ')) > 0 || podcastLength != null)  ]._id}
+export type POST_BY_ID_RESULT = {
+  _id: string
+  _type: 'post'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  type: 'article' | 'podcast' | 'video'
+  language: 'en-US' | 'nb-NO' | 'nn-NO'
+  embedUrl: string | null
+  podcastLength: number | null
+  title: string
+  slug: Slug
+  canonicalUrl: string | null
+  description: DescriptionText | null
+  previewText: string | null
+  availableFrom: string
+  keywords: Array<string> | null
+  points: number | null
+  wordCount: number
+  content: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>
+          text?: string
+          _type: 'span'
+          _key: string
+        }>
+        style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+        listItem?: 'bullet' | 'number'
+        markDefs?: Array<{
+          href?: string
+          _type: 'link'
+          _key: string
+        }>
+        level?: number
+        _type: 'block'
+        _key: string
+      }
+    | {
+        _key: string
+        _type: 'code'
+        language?: string
+        filename?: string
+        code?: string
+        highlightedLines?: Array<number>
+      }
+    | {
+        _key: string
+        _type: 'codePen'
+        url: string
+      }
+    | {
+        _key: string
+        _type: 'codeSandbox'
+        url: string
+      }
+    | {
+        _key: string
+        _type: 'iframe'
+        src: string
+        height?: number
+      }
+    | {
+        _key: string
+        _type: 'imageWithMetadata'
+        asset: {
+          _id: string
+          url: string
+          metadata: {
+            dimensions: {
+              aspectRatio: number
+              width: number
+              height: number
+            } | null
+          } | null
+        } | null
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        src?: string
+        caption?: string
+        maxWidth?: number
+        alt: string
+      }
+    | {
+        _key: string
+        _type: 'infoBlock'
+        content: Array<{
+          children?: Array<{
+            marks?: Array<string>
+            text?: string
+            _type: 'span'
+            _key: string
+          }>
+          style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
+          listItem?: 'bullet' | 'number'
+          markDefs?: Array<{
+            href?: string
+            _type: 'link'
+            _key: string
+          }>
+          level?: number
+          _type: 'block'
+          _key: string
+        }>
+      }
+    | {
+        _key: string
+        _type: 'quote'
+        content: string
+        author?: string
+      }
+    | {
+        _key: string
+        _type: 'table'
+        rows?: Array<
+          {
+            _key: string
+          } & TableRow
+        >
+      }
+    | {
+        _key: string
+        _type: 'twitter'
+        url: string
+      }
+    | {
+        _key: string
+        _type: 'unfurledUrl'
+        url: string
+      }
+    | {
+        _key: string
+        _type: 'youtube'
+        url: string
+      }
+  >
+  priority: number | null
+  audioUrl: string | null
+  authors: Array<{
+    _id: string
+    _type: 'author'
+    _createdAt: string
+    _updatedAt: string
+    _rev: string
+    fullName: string
+    slug: Slug
+    companyName: string | null
+    profilePicture: string | null
+    socialMediaLinks: Array<
+      {
+        _key: string
+      } & SocialMediaLink
+    > | null
+  }>
+  coverImage: {
+    _type: 'image'
+    asset: {
+      _id: string
+      _type: 'sanity.imageAsset'
+      url: string
+      metadata: {
+        dimensions: {
+          aspectRatio: number
+          width: number
+          height: number
+        } | null
+      } | null
+    } | null
+    hotspot: SanityImageHotspot | null
+    crop: SanityImageCrop | null
+    src: string | null
+    alt: string | null
+    hideFromPost: boolean | null
+  } | null
+  tags: Array<{
+    _id: string
+    slug: string
+    name: string
+  }> | null
+  relatedLinks: Array<{
+    title?: string
+    description?: string
+    url?: string
+    _type: 'relatedLink'
+    _key: string
+  }> | null
+  series: {
+    _id: string
+    title: string
+    description: string | null
+    slug: Slug
+    shouldListNonPublishedContent: boolean | null
+    posts: Array<{
+      _id: string
+      title: string
+      availableFrom: string
+      slug: Slug | null
+      isAvailable: boolean | null
+    }>
+  } | null
+  sameDayPostIds: Array<string>
+} | null
+
+// Source: ../utils/sanity/queries/postQueries.ts
 // Variable: POSTS_BY_YEAR_AND_DATE
 // Query: *[_type == "post" && availableFrom == $date && (length(string::split(pt::text(content), ' ')) > 0 || podcastLength != null)] | order(priority desc) {  _id,  title,  slug,  coverImage {  _type,  asset->{    _id,    _type,    url,    metadata {      dimensions {        aspectRatio,        width,        height      }    }  },  hotspot,  crop,  src,  alt,  hideFromPost},  availableFrom,  "tags": tags[]->.name,  "authors": authors[]->.fullName,  "summary": coalesce(previewText, pt::text(description)),  "wordCount": length(string::split(pt::text(content), ' ')),  podcastLength,  type,}
 export type POSTS_BY_YEAR_AND_DATE_RESULT = Array<{
@@ -1391,6 +1598,7 @@ declare global {
     '{\n  _id,\n  _type,\n  _createdAt,\n  _updatedAt,\n  _rev,\n  type,\n  language,\n  embedUrl,\n  podcastLength,\n  title,\n  slug,\n  canonicalUrl,\n  description,\n  previewText,\n  availableFrom,\n  keywords,\n  points,\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  content[] {\n    ...,\n    _type == \'imageWithMetadata\' => {\n      ...,\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            aspectRatio,\n            width,\n            height\n          }\n        }\n      }\n    }\n  },\n  priority,\n  // Forh\xE5ndsgenerert opplesning, se utils/tts. Mangler den, vises ikke avspilleren.\n  "audioUrl": *[_type == "postAudio" && _id == "audio-" + ^._id][0].audio.asset->url,\n  \n  authors[]->{\n    _id,\n    _type,\n    _createdAt,\n    _updatedAt,\n    _rev,\n    fullName,\n    slug,\n    companyName,\n    profilePicture,\n    socialMediaLinks\n  },\n  \n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n\n  tags[]->{\n    _id,\n    slug,\n    name\n  },\n  relatedLinks,\n  series->{\n    _id, \n    title, \n    description,\n    slug,\n    shouldListNonPublishedContent,\n    // U\xE5pnede poster tas bare med hvis serien skal vise dem, og aldri med slug\n    "posts": *[\n      _type == "post" &&\n      references(^._id) &&\n      (availableFrom <= $today || ^.shouldListNonPublishedContent == true)\n    ] | order(availableFrom asc) {\n      _id,\n      title,\n      availableFrom,\n      "slug": select(availableFrom <= $today => slug),\n      "isAvailable": availableFrom <= $today\n    }\n  },\n  // Alle postene samme dag, med samme filter som dagssiden. Brukes til kudos for \xE5 ha lest alt fra \xE9n dag.\n  "sameDayPostIds": *[\n    _type == "post" &&\n    availableFrom == ^.availableFrom &&\n    (length(string::split(pt::text(content), \' \')) > 0 || podcastLength != null)\n  ]._id\n}': POST_PROJECTION_RESULT
     '{\n  _id,\n  _type,\n  _rev,\n  "objectID": _id,\n  title,\n  slug,\n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n  availableFrom,\n  "tags": tags[]->.name,\n  "authors": authors[]->.fullName,\n  "summary": coalesce(previewText, pt::text(description)),\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  podcastLength,\n}': POST_SEARCH_PROJECTION_RESULT
     '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  _type,\n  _createdAt,\n  _updatedAt,\n  _rev,\n  type,\n  language,\n  embedUrl,\n  podcastLength,\n  title,\n  slug,\n  canonicalUrl,\n  description,\n  previewText,\n  availableFrom,\n  keywords,\n  points,\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  content[] {\n    ...,\n    _type == \'imageWithMetadata\' => {\n      ...,\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            aspectRatio,\n            width,\n            height\n          }\n        }\n      }\n    }\n  },\n  priority,\n  // Forh\xE5ndsgenerert opplesning, se utils/tts. Mangler den, vises ikke avspilleren.\n  "audioUrl": *[_type == "postAudio" && _id == "audio-" + ^._id][0].audio.asset->url,\n  \n  authors[]->{\n    _id,\n    _type,\n    _createdAt,\n    _updatedAt,\n    _rev,\n    fullName,\n    slug,\n    companyName,\n    profilePicture,\n    socialMediaLinks\n  },\n  \n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n\n  tags[]->{\n    _id,\n    slug,\n    name\n  },\n  relatedLinks,\n  series->{\n    _id, \n    title, \n    description,\n    slug,\n    shouldListNonPublishedContent,\n    // U\xE5pnede poster tas bare med hvis serien skal vise dem, og aldri med slug\n    "posts": *[\n      _type == "post" &&\n      references(^._id) &&\n      (availableFrom <= $today || ^.shouldListNonPublishedContent == true)\n    ] | order(availableFrom asc) {\n      _id,\n      title,\n      availableFrom,\n      "slug": select(availableFrom <= $today => slug),\n      "isAvailable": availableFrom <= $today\n    }\n  },\n  // Alle postene samme dag, med samme filter som dagssiden. Brukes til kudos for \xE5 ha lest alt fra \xE9n dag.\n  "sameDayPostIds": *[\n    _type == "post" &&\n    availableFrom == ^.availableFrom &&\n    (length(string::split(pt::text(content), \' \')) > 0 || podcastLength != null)\n  ]._id\n}': POST_BY_SLUG_RESULT
+    '*[_type == "post" && _id == $id][0]{\n  _id,\n  _type,\n  _createdAt,\n  _updatedAt,\n  _rev,\n  type,\n  language,\n  embedUrl,\n  podcastLength,\n  title,\n  slug,\n  canonicalUrl,\n  description,\n  previewText,\n  availableFrom,\n  keywords,\n  points,\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  content[] {\n    ...,\n    _type == \'imageWithMetadata\' => {\n      ...,\n      asset->{\n        _id,\n        url,\n        metadata {\n          dimensions {\n            aspectRatio,\n            width,\n            height\n          }\n        }\n      }\n    }\n  },\n  priority,\n  // Forh\xE5ndsgenerert opplesning, se utils/tts. Mangler den, vises ikke avspilleren.\n  "audioUrl": *[_type == "postAudio" && _id == "audio-" + ^._id][0].audio.asset->url,\n  \n  authors[]->{\n    _id,\n    _type,\n    _createdAt,\n    _updatedAt,\n    _rev,\n    fullName,\n    slug,\n    companyName,\n    profilePicture,\n    socialMediaLinks\n  },\n  \n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n\n  tags[]->{\n    _id,\n    slug,\n    name\n  },\n  relatedLinks,\n  series->{\n    _id, \n    title, \n    description,\n    slug,\n    shouldListNonPublishedContent,\n    // U\xE5pnede poster tas bare med hvis serien skal vise dem, og aldri med slug\n    "posts": *[\n      _type == "post" &&\n      references(^._id) &&\n      (availableFrom <= $today || ^.shouldListNonPublishedContent == true)\n    ] | order(availableFrom asc) {\n      _id,\n      title,\n      availableFrom,\n      "slug": select(availableFrom <= $today => slug),\n      "isAvailable": availableFrom <= $today\n    }\n  },\n  // Alle postene samme dag, med samme filter som dagssiden. Brukes til kudos for \xE5 ha lest alt fra \xE9n dag.\n  "sameDayPostIds": *[\n    _type == "post" &&\n    availableFrom == ^.availableFrom &&\n    (length(string::split(pt::text(content), \' \')) > 0 || podcastLength != null)\n  ]._id\n}': POST_BY_ID_RESULT
     '*[_type == "post" && availableFrom == $date && (length(string::split(pt::text(content), \' \')) > 0 || podcastLength != null)] | order(priority desc) {\n  _id,\n  title,\n  slug,\n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n  availableFrom,\n  "tags": tags[]->.name,\n  "authors": authors[]->.fullName,\n  "summary": coalesce(previewText, pt::text(description)),\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  podcastLength,\n  type,\n}': POSTS_BY_YEAR_AND_DATE_RESULT
     '{\n  "tags": *[_type == "tag"] | order(name asc),\n  "tagRefs": *[_type == "post" && defined(tags)].tags[]._ref\n}': ALL_CATEGORIES_RESULT
     '{\n  "posts": *[\n    _type == "post" && \n    $t in tags[]->.slug &&\n    availableFrom <= $today\n  ] | order(availableFrom desc)[$start...$end] {\n  _id,\n  title,\n  slug,\n  coverImage {\n  _type,\n  asset->{\n    _id,\n    _type,\n    url,\n    metadata {\n      dimensions {\n        aspectRatio,\n        width,\n        height\n      }\n    }\n  },\n  hotspot,\n  crop,\n  src,\n  alt,\n  hideFromPost\n},\n  availableFrom,\n  "tags": tags[]->.name,\n  "authors": authors[]->.fullName,\n  "summary": coalesce(previewText, pt::text(description)),\n  "wordCount": length(string::split(pt::text(content), \' \')),\n  podcastLength,\n  type,\n},\n  "totalCount": count(*[\n    _type == "post" && \n    $t in tags[]->.slug &&\n    availableFrom <= $today\n  ]),\n  "tag": *[_type == "tag" && slug == $t][0] {\n    name,\n    slug\n  },\n  // Kategorien som har overtatt en gammel slug, for \xE5 kunne videresende gamle lenker\n  "movedTo": *[_type == "tag" && $t in previousSlugs][0].slug\n}': TAG_WITH_POSTS_QUERY_RESULT

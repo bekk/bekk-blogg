@@ -8,11 +8,15 @@ import { nbNOLocale } from '@sanity/locale-nb-no'
 import { table } from '@sanity/table'
 import { visionTool } from '@sanity/vision'
 
+import { BiShow } from 'react-icons/bi'
+
+import { PreviewAction } from './actions/preview'
 import { RequestReviewAction } from './actions/requestReview'
 import { ShareForFeedbackAction } from './actions/shareForFeedback'
 import { withSnowCannon } from './actions/snowCannon'
 import { assistPlugin } from './assist'
 import schemas from './schemas/schema'
+import { getPostPreviewPath } from './previewPath'
 import { defaultDocumentNode } from './structure/defaultDocumentNode'
 import { structure } from './structure'
 
@@ -39,6 +43,9 @@ const config = defineConfig({
     table(),
     assistPlugin(),
     presentationTool({
+      // Forfatterne fant ikke verktøyet da det het «Presentation»
+      title: 'Forhåndsvisning',
+      icon: BiShow,
       devMode: import.meta.env.DEV,
       previewUrl: {
         previewMode: {
@@ -58,31 +65,33 @@ const config = defineConfig({
               },
             }),
           },
+          {
+            route: '/post/forhandsvisning/:id',
+            resolve: (ctx) => ({
+              filter: '_type == "post" && _id == $id',
+              params: { id: ctx.params.id },
+            }),
+          },
         ]),
         locations: {
           // TODO: Add support for authors and categories
           post: defineLocations({
             select: {
+              _id: '_id',
               title: 'title',
               slug: 'slug.current',
               availableFrom: 'availableFrom',
             },
             resolve: (doc) => {
-              // `availableFrom` er en dato (YYYY-MM-DD). Les den som tekst, så
-              // tidssonen til den som redigerer ikke gir feil dag.
-              const [year, , day] = (doc?.availableFrom ?? '').split('-')
-              return {
-                locations: [
-                  {
-                    title: doc?.title || 'Untitled',
-                    href: `/post/${year}/${day}/${doc?.slug}`,
-                  },
-                  {
-                    title: 'Dag',
-                    href: `/post/${year}/${day}`,
-                  },
-                ],
+              if (!doc) return null
+              const locations = [{ title: doc.title || 'Uten tittel', href: getPostPreviewPath(doc) }]
+              if (doc.availableFrom) {
+                // `availableFrom` er en dato (YYYY-MM-DD). Les den som tekst, så
+                // tidssonen til den som redigerer ikke gir feil dag.
+                const [year, , day] = doc.availableFrom.split('-')
+                locations.push({ title: 'Dag', href: `/post/${year}/${day}` })
               }
+              return { locations }
             },
           }),
         },
@@ -96,7 +105,7 @@ const config = defineConfig({
     actions: (prev, { schemaType }) => {
       // Easter egg: snøkanon når man publiserer
       const actions = prev.map((action) => (action.action === 'publish' ? withSnowCannon(action) : action))
-      return schemaType === 'post' ? [...actions, RequestReviewAction, ShareForFeedbackAction] : actions
+      return schemaType === 'post' ? [...actions, PreviewAction, RequestReviewAction, ShareForFeedbackAction] : actions
     },
   },
   auth: {
