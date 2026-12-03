@@ -59,6 +59,18 @@ export const components: Partial<PortableTextReactComponents> = {
     h2: ({ children }: { children?: React.ReactNode }) => <h2 className="mb-6 mt-12">{children}</h2>,
     h3: ({ children }: { children?: React.ReactNode }) => <h3 className="mb-6 mt-10">{children}</h3>,
     h4: ({ children }: { children?: React.ReactNode }) => <h4 className="mb-6 mt-10">{children}</h4>,
+    // Sitater i brødteksten får en grønn strek og et stort rødt anførselstegn
+    blockquote: ({ children }: { children?: React.ReactNode }) => (
+      <blockquote className="relative my-8 border-l-4 border-christmas-tree-green py-2 pl-11 pr-2 italic text-leading-mobile leading-snug md:pl-12 md:text-leading-desktop/snug">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-2 left-2 select-none font-source-serif-bold text-6xl not-italic leading-none text-red-berry md:left-4"
+        >
+          “
+        </span>
+        {children}
+      </blockquote>
+    ),
     normal: ({ children, value }) => {
       // Hopp over tomme avsnitt (bare mellomrom eller usynlige tegn), men behold
       // avsnitt med f.eks. æøå, tall, emoji eller bare en lenke
