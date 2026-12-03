@@ -54,6 +54,31 @@ describe('portableTextToMarkdown', () => {
     ).toBe('Les **fet** [og _lenket_](https://bekk.no) og ``a`b`` og ~~gammelt~~')
   })
 
+  it('legger ordforklaringer i parentes etter ordet, også sammen med lenker', () => {
+    expect(
+      portableTextToMarkdown([
+        {
+          _type: 'block',
+          style: 'normal',
+          markDefs: [
+            { _key: 'g1', _type: 'glossary', kind: 'abbreviation', explanation: 'Progressive Web App' },
+            { _key: 'g2', _type: 'glossary', kind: 'term', explanation: 'Gir samme resultat\nhver gang' },
+            { _key: 'g3', _type: 'glossary', kind: 'term', explanation: '  ' },
+            { _key: 'l1', _type: 'link', href: 'https://web.dev' },
+          ],
+          children: [
+            { _type: 'span', text: 'En ', marks: [] },
+            { _type: 'span', text: 'PWA ', marks: ['g1'] },
+            { _type: 'span', text: 'er ', marks: [] },
+            { _type: 'span', text: 'idempotent', marks: ['g2', 'l1', 'em'] },
+            { _type: 'span', text: ' og ', marks: [] },
+            { _type: 'span', text: 'tom', marks: ['g3'] },
+          ],
+        },
+      ])
+    ).toBe('En PWA (Progressive Web App) er [_idempotent_](https://web.dev) (Gir samme resultat hver gang) og tom')
+  })
+
   it('gjør om nøstede lister med nummerering per nivå', () => {
     expect(
       portableTextToMarkdown([

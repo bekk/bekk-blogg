@@ -13,7 +13,7 @@ const controlCharactersExceptNewlines =
 const cleanText = (text?: string) => text?.replace(/\r\n?/g, '\n').replace(controlCharactersExceptNewlines, '') ?? ''
 
 type Span = { _type: string; text?: string; marks?: string[] }
-type MarkDef = { _key: string; _type: string; href?: string }
+type MarkDef = { _key: string; _type: string; href?: string; kind?: string; explanation?: string }
 type Block = {
   _type: string
   style?: string
@@ -63,25 +63,36 @@ function renderSpan(span: Span) {
 }
 
 function renderChildren(block: Block) {
+  const markDefs = block.markDefs ?? []
   const linksByKey = new Map(
-    (block.markDefs ?? []).filter((def) => def._type === 'link' && def.href).map((def) => [def._key, def.href!])
+    markDefs.filter((def) => def._type === 'link' && def.href).map((def) => [def._key, def.href!])
+  )
+  const explanationsByKey = new Map(
+    markDefs
+      .filter((def) => def._type === 'glossary' && def.explanation?.trim())
+      .map((def) => [def._key, cleanText(def.explanation).trim().replace(/\s+/g, ' ')])
   )
   const linkOf = (span: Span) => span.marks?.find((mark) => linksByKey.has(mark))
+  const glossaryOf = (span: Span) => span.marks?.find((mark) => explanationsByKey.has(mark))
 
-  // Spenn som ligger etter hverandre med samme lenke blir én lenke
+  // Spenn som ligger etter hverandre med samme lenke og ordforklaring blir én lenke eller ett forklart ord
   const children = (block.children ?? []).filter((child) => child._type === 'span')
   let result = ''
   for (let i = 0; i < children.length;) {
     const link = linkOf(children[i])
+    const glossary = glossaryOf(children[i])
     let j = i
     let text = ''
-    while (j < children.length && linkOf(children[j]) === link) {
+    while (j < children.length && linkOf(children[j]) === link && glossaryOf(children[j]) === glossary) {
       text += renderSpan(children[j])
       j++
     }
-    if (link && text.trim()) {
+    if ((link || glossary) && text.trim()) {
       const [, leading, inner, trailing] = text.match(/^(\s*)([\s\S]*?)(\s*)$/)!
-      result += `${leading}[${inner}](${linksByKey.get(link)})${trailing}`
+      const linked = link ? `[${inner}](${linksByKey.get(link)})` : inner
+      // Forklaringen legges i parentes etter ordet, f.eks. «PWA (Progressive Web App)»
+      const explained = glossary ? `${linked} (${explanationsByKey.get(glossary)})` : linked
+      result += `${leading}${explained}${trailing}`
     } else {
       result += text
     }
