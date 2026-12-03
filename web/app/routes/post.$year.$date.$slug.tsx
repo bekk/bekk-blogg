@@ -23,7 +23,7 @@ import { ErrorPage } from '../features/error-boundary/ErrorPage'
 
 import '../portable-text/prism-theme.css'
 
-import { getOsloDate, getPostPath } from 'utils/calendar'
+import { getDoorDate, getOsloDate, getPostPath } from 'utils/calendar'
 import { SITE_URL } from 'utils/site'
 import { assertDoorIsOpen, assertPostBelongsToDoor } from 'utils/doors.server'
 import { useQuery } from 'utils/sanity/loader'
@@ -149,7 +149,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   const decodedSlug = slug
 
   const { options, preview } = await loadQueryOptions(request.headers)
-  const queryParams = { slug: decodedSlug, today: getOsloDate() }
+  const queryParams = { slug: decodedSlug, date: getDoorDate(year, date), today: getOsloDate() }
   const initial = await loadQuery<POST_BY_SLUG_RESULT>(POST_BY_SLUG, queryParams, options)
 
   if (!preview) {
