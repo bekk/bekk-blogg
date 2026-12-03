@@ -19,10 +19,12 @@ import {
 import { CodeBlock } from './CodeBlock'
 import { CodePenBlock } from './CodePenBlock'
 import { CodeSandboxBlock } from './CodeSandboxBlock'
+import { ExternalLinkDeer } from './ExternalLinkDeer'
 import { GlossaryTerm } from './GlossaryTerm'
 import { IframeBlock } from './IframeBlock'
 import ImageBlock from './ImageBlock'
 import { InfoBlock } from './InfoBlock'
+import { isExternalUrl } from './isExternalUrl'
 import { QuoteBlock } from './Quote'
 import TwitterBlock from './TwitterBlock'
 import { UnfurledUrlBlock } from './UnfurledUrlBlock'
@@ -85,10 +87,12 @@ export const components: Partial<PortableTextReactComponents> = {
   listItem: ({ children }: { children?: React.ReactNode }) => <li>{children}</li>,
   marks: {
     link: (props: PortableTextMarkComponentProps<PortableTextLink>) => {
-      // Standard nettleserfarger: blå for ubesøkte og lilla for besøkte lenker
+      // Fargene og hover-effekten ligger i .julelenke i main.css
+      const href = props.value?.href
       return (
-        <TextLink href={props.value?.href} className="text-[#0000ee] visited:text-[#551a8b]">
-          {props.children}
+        <TextLink href={href} className="julelenke">
+          <span className="julelenke-tekst">{props.children}</span>
+          {isExternalUrl(href) && <ExternalLinkDeer />}
         </TextLink>
       )
     },

@@ -1,12 +1,12 @@
-import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+
+import { useBubblePosition } from './useBubblePosition'
 
 type GlossaryTermProps = {
   kind?: 'abbreviation' | 'term'
   explanation?: string
   children: ReactNode
 }
-
-const VIEWPORT_MARGIN = 8
 
 /**
  * Et ord med en forklaring som vises i en boble ved hover, tastaturfokus eller trykk.
@@ -27,8 +27,8 @@ export const GlossaryTerm = ({ kind = 'abbreviation', explanation, children }: G
   const [focused, setFocused] = useState(false)
   // Åpnet med klikk eller trykk, og blir åpen til man klikker et annet sted
   const [pinned, setPinned] = useState(false)
-  const [position, setPosition] = useState<{ shift: number; below: boolean }>({ shift: 0, below: false })
   const open = hovered || focused || pinned
+  const position = useBubblePosition(open, triggerRef, bubbleRef)
 
   const close = () => {
     setHovered(false)
@@ -50,17 +50,6 @@ export const GlossaryTerm = ({ kind = 'abbreviation', explanation, children }: G
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('pointerdown', onPointerDown)
     }
-  }, [open])
-
-  // Hold boblen innenfor skjermen: skyv den sidelengs ved kantene, og vis den under ordet om det ikke er plass over
-  useLayoutEffect(() => {
-    if (!open || !triggerRef.current || !bubbleRef.current) return
-    const anchor = triggerRef.current.getBoundingClientRect()
-    const { offsetWidth: width, offsetHeight: height } = bubbleRef.current
-    const centeredLeft = anchor.left + anchor.width / 2 - width / 2
-    const maxLeft = document.documentElement.clientWidth - VIEWPORT_MARGIN - width
-    const left = Math.max(VIEWPORT_MARGIN, Math.min(centeredLeft, maxLeft))
-    setPosition({ shift: left - centeredLeft, below: anchor.top - height < VIEWPORT_MARGIN })
   }, [open])
 
   if (!explanation?.trim()) {
