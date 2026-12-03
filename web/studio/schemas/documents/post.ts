@@ -1,7 +1,27 @@
 import { BiBook } from 'react-icons/bi'
-import { defineType } from 'sanity'
+import { defineType, getPublishedId, type SlugValidationContext } from 'sanity'
 
 import { toSpotifyEmbedUrl } from '../../../utils/embed'
+
+// Slugen trenger bare være unik innenfor samme dag, siden datoen er en del av
+// URL-en (/post/år/dag/slug). Sanitys standardsjekk krever unikhet på tvers av
+// alle innlegg.
+async function isUniqueForDate(slug: string, context: SlugValidationContext) {
+  const { document, getClient } = context
+  if (!document) return true
+  const client = getClient({ apiVersion: '2025-02-19' })
+  const query = `!defined(*[
+    _type == "post" &&
+    !sanity::versionOf($id) &&
+    slug.current == $slug &&
+    coalesce(availableFrom, "") == $date
+  ][0]._id)`
+  return client.fetch<boolean>(query, {
+    id: getPublishedId(document._id),
+    slug,
+    date: (document.availableFrom as string | undefined) ?? '',
+  })
+}
 
 const post = defineType({
   title: 'Innlegg',
@@ -54,6 +74,7 @@ const post = defineType({
       options: {
         source: 'title',
         maxLength: 96,
+        isUnique: isUniqueForDate,
       },
       group: 'author',
       validation: (rule) => [

@@ -1,5 +1,5 @@
 import { LoaderFunctionArgs } from 'react-router'
-import { getOsloDate, getPostPath } from 'utils/calendar'
+import { getDoorDate, getOsloDate, getPostPath } from 'utils/calendar'
 import { assertDoorIsOpen, assertPostBelongsToDoor } from 'utils/doors.server'
 import { postToMarkdown } from 'utils/markdown'
 import { loadQuery } from 'utils/sanity/loader.server'
@@ -36,7 +36,10 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   const today = getOsloDate()
 
   assertDoorIsOpen(year, date, today)
-  const { data: post } = await loadQuery<POST_MARKDOWN_BY_SLUG_RESULT>(POST_MARKDOWN_BY_SLUG, { slug })
+  const { data: post } = await loadQuery<POST_MARKDOWN_BY_SLUG_RESULT>(POST_MARKDOWN_BY_SLUG, {
+    slug,
+    date: getDoorDate(year, date),
+  })
   assertPostBelongsToDoor(post, year, date)
 
   const postUrl = `${SITE_URL}${getPostPath(post.availableFrom, post.slug)}`

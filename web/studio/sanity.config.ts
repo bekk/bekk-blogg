@@ -16,6 +16,7 @@ import { ShareForFeedbackAction } from './actions/shareForFeedback'
 import { withSnowCannon } from './actions/snowCannon'
 import { assistPlugin } from './assist'
 import schemas from './schemas/schema'
+import { getDoorDate } from '../utils/calendar'
 import { getPostPreviewPath } from './previewPath'
 import { defaultDocumentNode } from './structure/defaultDocumentNode'
 import { structure } from './structure'
@@ -59,9 +60,10 @@ const config = defineConfig({
           {
             route: '/post/:year/:date/:slug',
             resolve: (ctx) => ({
-              filter: '_type == "post" && slug.current == $slug',
+              filter: '_type == "post" && slug.current == $slug && availableFrom == $date',
               params: {
                 slug: ctx.params.slug,
+                date: getDoorDate(ctx.params.year, ctx.params.date),
               },
             }),
           },

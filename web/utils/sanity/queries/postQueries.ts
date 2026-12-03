@@ -144,7 +144,10 @@ export const POST_SEARCH_PROJECTION = groq`{
   "wordCount": length(string::split(pt::text(content), ' ')),
   podcastLength,
 }`
-export const POST_BY_SLUG = defineQuery(`*[_type == "post" && slug.current == $slug][0]${POST_PROJECTION}`)
+// Slugen er bare unik innenfor en dag, så datoen må være med i oppslaget
+export const POST_BY_SLUG = defineQuery(
+  `*[_type == "post" && slug.current == $slug && availableFrom == $date][0]${POST_PROJECTION}`
+)
 // Brukes av forhåndsvisningen, så innlegg uten dato eller slug også kan vises
 export const POST_BY_ID = defineQuery(`*[_type == "post" && _id == $id][0]${POST_PROJECTION}`)
 export const POSTS_BY_YEAR_AND_DATE = defineQuery(
@@ -228,7 +231,8 @@ export const SITEMAP_QUERY = defineQuery(`{
 }`)
 
 // Markdown-versjonen av en post, se routes/post.markdown.ts
-export const POST_MARKDOWN_BY_SLUG = defineQuery(`*[_type == "post" && slug.current == $slug][0] {
+export const POST_MARKDOWN_BY_SLUG =
+  defineQuery(`*[_type == "post" && slug.current == $slug && availableFrom == $date][0] {
   title,
   "slug": slug.current,
   type,
