@@ -85,7 +85,12 @@ export const components: Partial<PortableTextReactComponents> = {
   listItem: ({ children }: { children?: React.ReactNode }) => <li>{children}</li>,
   marks: {
     link: (props: PortableTextMarkComponentProps<PortableTextLink>) => {
-      return <TextLink href={props.value?.href}>{props.children}</TextLink>
+      // Standard nettleserfarger: blå for ubesøkte og lilla for besøkte lenker
+      return (
+        <TextLink href={props.value?.href} className="text-[#0000ee] visited:text-[#551a8b]">
+          {props.children}
+        </TextLink>
+      )
     },
     glossary: (
       props: PortableTextMarkComponentProps<{
