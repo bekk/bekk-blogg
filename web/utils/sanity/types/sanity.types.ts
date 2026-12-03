@@ -49,11 +49,19 @@ export type PortableText = Array<
       }>
       style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
       listItem?: 'bullet' | 'number'
-      markDefs?: Array<{
-        href?: string
-        _type: 'link'
-        _key: string
-      }>
+      markDefs?: Array<
+        | {
+            href?: string
+            _type: 'link'
+            _key: string
+          }
+        | {
+            kind: 'abbreviation' | 'term'
+            explanation: string
+            _type: 'glossary'
+            _key: string
+          }
+      >
       level?: number
       _type: 'block'
       _key: string
@@ -149,11 +157,19 @@ export type InfoBlock = {
     }>
     style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote'
     listItem?: 'bullet' | 'number'
-    markDefs?: Array<{
-      href?: string
-      _type: 'link'
-      _key: string
-    }>
+    markDefs?: Array<
+      | {
+          href?: string
+          _type: 'link'
+          _key: string
+        }
+      | {
+          kind: 'abbreviation' | 'term'
+          explanation: string
+          _type: 'glossary'
+          _key: string
+        }
+    >
     level?: number
     _type: 'block'
     _key: string
@@ -861,11 +877,19 @@ export type POST_BY_SLUG_RESULT = {
         }>
         style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
         listItem?: 'bullet' | 'number'
-        markDefs?: Array<{
-          href?: string
-          _type: 'link'
-          _key: string
-        }>
+        markDefs?: Array<
+          | {
+              kind: 'abbreviation' | 'term'
+              explanation: string
+              _type: 'glossary'
+              _key: string
+            }
+          | {
+              href?: string
+              _type: 'link'
+              _key: string
+            }
+        >
         level?: number
         _type: 'block'
         _key: string
@@ -928,11 +952,19 @@ export type POST_BY_SLUG_RESULT = {
           }>
           style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
           listItem?: 'bullet' | 'number'
-          markDefs?: Array<{
-            href?: string
-            _type: 'link'
-            _key: string
-          }>
+          markDefs?: Array<
+            | {
+                kind: 'abbreviation' | 'term'
+                explanation: string
+                _type: 'glossary'
+                _key: string
+              }
+            | {
+                href?: string
+                _type: 'link'
+                _key: string
+              }
+          >
           level?: number
           _type: 'block'
           _key: string
@@ -1068,11 +1100,19 @@ export type POST_BY_ID_RESULT = {
         }>
         style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
         listItem?: 'bullet' | 'number'
-        markDefs?: Array<{
-          href?: string
-          _type: 'link'
-          _key: string
-        }>
+        markDefs?: Array<
+          | {
+              kind: 'abbreviation' | 'term'
+              explanation: string
+              _type: 'glossary'
+              _key: string
+            }
+          | {
+              href?: string
+              _type: 'link'
+              _key: string
+            }
+        >
         level?: number
         _type: 'block'
         _key: string
@@ -1135,11 +1175,19 @@ export type POST_BY_ID_RESULT = {
           }>
           style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
           listItem?: 'bullet' | 'number'
-          markDefs?: Array<{
-            href?: string
-            _type: 'link'
-            _key: string
-          }>
+          markDefs?: Array<
+            | {
+                kind: 'abbreviation' | 'term'
+                explanation: string
+                _type: 'glossary'
+                _key: string
+              }
+            | {
+                href?: string
+                _type: 'link'
+                _key: string
+              }
+          >
           level?: number
           _type: 'block'
           _key: string
@@ -1479,11 +1527,19 @@ export type POST_MARKDOWN_BY_SLUG_RESULT = {
         }>
         style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
         listItem?: 'bullet' | 'number'
-        markDefs?: Array<{
-          href?: string
-          _type: 'link'
-          _key: string
-        }>
+        markDefs?: Array<
+          | {
+              kind: 'abbreviation' | 'term'
+              explanation: string
+              _type: 'glossary'
+              _key: string
+            }
+          | {
+              href?: string
+              _type: 'link'
+              _key: string
+            }
+        >
         level?: number
         _type: 'block'
         _key: string
@@ -1537,11 +1593,19 @@ export type POST_MARKDOWN_BY_SLUG_RESULT = {
           }>
           style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal'
           listItem?: 'bullet' | 'number'
-          markDefs?: Array<{
-            href?: string
-            _type: 'link'
-            _key: string
-          }>
+          markDefs?: Array<
+            | {
+                kind: 'abbreviation' | 'term'
+                explanation: string
+                _type: 'glossary'
+                _key: string
+              }
+            | {
+                href?: string
+                _type: 'link'
+                _key: string
+              }
+          >
           level?: number
           _type: 'block'
           _key: string

@@ -19,6 +19,7 @@ import {
 import { CodeBlock } from './CodeBlock'
 import { CodePenBlock } from './CodePenBlock'
 import { CodeSandboxBlock } from './CodeSandboxBlock'
+import { GlossaryTerm } from './GlossaryTerm'
 import { IframeBlock } from './IframeBlock'
 import ImageBlock from './ImageBlock'
 import { InfoBlock } from './InfoBlock'
@@ -86,6 +87,17 @@ export const components: Partial<PortableTextReactComponents> = {
     link: (props: PortableTextMarkComponentProps<PortableTextLink>) => {
       return <TextLink href={props.value?.href}>{props.children}</TextLink>
     },
+    glossary: (
+      props: PortableTextMarkComponentProps<{
+        _type: 'glossary'
+        kind?: 'abbreviation' | 'term'
+        explanation?: string
+      }>
+    ) => (
+      <GlossaryTerm kind={props.value?.kind} explanation={props.value?.explanation}>
+        {props.children}
+      </GlossaryTerm>
+    ),
     code: (props: PortableTextMarkComponentProps) => (
       <code className="bg-light-gray text-base p-1">{props.children}</code>
     ),

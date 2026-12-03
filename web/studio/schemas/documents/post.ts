@@ -145,6 +145,8 @@ const post = defineType({
     },
     {
       title: 'Innhold',
+      description:
+        'Tips: Marker en forkortelse eller et fagbegrep og trykk på bok-ikonet (Ordforklaring) i verktøylinjen for å forklare det for leserne.',
       name: 'content',
       type: 'portableText',
       group: 'author',

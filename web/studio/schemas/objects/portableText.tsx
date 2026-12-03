@@ -2,6 +2,8 @@ import { BsQuote } from 'react-icons/bs'
 import { FiCodepen, FiCodesandbox, FiInfo, FiLink2, FiSquare, FiTwitter, FiYoutube } from 'react-icons/fi'
 import { defineType } from 'sanity'
 
+import { glossaryAnnotation, linkAnnotation, validateGlossaryWithoutLinks } from './annotations'
+
 const portableText = defineType({
   name: 'portableText',
   type: 'array',
@@ -32,21 +34,9 @@ const portableText = defineType({
           { title: 'Code', value: 'code' },
           { title: 'Strike', value: 'strike-through' },
         ],
-        annotations: [
-          {
-            name: 'link',
-            type: 'object',
-            title: 'URL',
-            fields: [
-              {
-                title: 'URL',
-                name: 'href',
-                type: 'url',
-              },
-            ],
-          },
-        ],
+        annotations: [linkAnnotation, glossaryAnnotation],
       },
+      validation: (rule) => rule.custom(validateGlossaryWithoutLinks).warning(),
     },
     {
       type: 'imageWithMetadata',
