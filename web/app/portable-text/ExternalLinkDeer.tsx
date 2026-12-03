@@ -69,33 +69,40 @@ export const ExternalLinkDeer = () => {
   )
 }
 
-/** Reinsdyret, vendt mot høyre og tiltet oppover, som en pil ut av siden */
+/**
+ * Reinsdyret, vendt mot høyre og tiltet oppover, som en pil ut av siden. Når lenken hovres eller har
+ * tastaturfokus, løper det på stedet hvil (animasjonene ligger i .reinsdyr-* i main.css).
+ */
 const DeerIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
     <g transform="rotate(-25 16 16)">
-      {/* Gevir */}
-      <g stroke="#5c3a1e" strokeWidth="1.4" strokeLinecap="round" fill="none">
-        <path d="M22.5 9 L21 3.5 M21.6 5.6 L18.6 4.2 M21.2 4.2 L22.6 1.8" />
-        <path d="M24.5 8.6 L26 3.2 M25.5 5 L28.4 3.8 M25.8 3.8 L24.6 1.4" />
+      <g className="reinsdyr-kropp">
+        {/* Bein, tegnet før kroppen så hoftene skjules når de svinger */}
+        <g fill="#a0673a">
+          <rect className="reinsdyr-ben reinsdyr-ben-a" x="7" y="20" width="2.2" height="9" rx="1" />
+          <rect className="reinsdyr-ben reinsdyr-ben-b" x="10.4" y="20.5" width="2.2" height="8.5" rx="1" />
+          <rect className="reinsdyr-ben reinsdyr-ben-b" x="15.6" y="20.5" width="2.2" height="8.5" rx="1" />
+          <rect className="reinsdyr-ben reinsdyr-ben-a" x="19" y="20" width="2.2" height="9" rx="1" />
+        </g>
+        {/* Hals og kropp */}
+        <path d="M18 15 L21.5 8.5 L25 9.5 L22.5 17 Z" fill="#a0673a" />
+        <ellipse cx="13.5" cy="19" rx="8" ry="4.6" fill="#a0673a" />
+        <ellipse cx="5.8" cy="16.6" rx="1.6" ry="1.1" fill="#f1dcc3" transform="rotate(-30 5.8 16.6)" />
+        <g className="reinsdyr-hode">
+          {/* Gevir */}
+          <g stroke="#5c3a1e" strokeWidth="1.4" strokeLinecap="round" fill="none">
+            <path d="M22.5 9 L21 3.5 M21.6 5.6 L18.6 4.2 M21.2 4.2 L22.6 1.8" />
+            <path d="M24.5 8.6 L26 3.2 M25.5 5 L28.4 3.8 M25.8 3.8 L24.6 1.4" />
+          </g>
+          {/* Øre, hode og øye */}
+          <ellipse cx="22.6" cy="7.6" rx="1.8" ry="0.9" fill="#8a5530" transform="rotate(-35 22.6 7.6)" />
+          <path d="M21.5 8.5 Q24 7 28 9.4 Q29.5 10.6 28 11.6 Q25 12.6 22.8 11.6 Z" fill="#a0673a" />
+          <circle cx="24.6" cy="9.2" r="0.7" fill="#2b1a0e" />
+          {/* Rød nese */}
+          <circle cx="29" cy="10.5" r="1.7" fill="#e3262b" />
+          <circle cx="28.6" cy="10" r="0.5" fill="#fff" opacity=".7" />
+        </g>
       </g>
-      {/* Hals og kropp */}
-      <path d="M18 15 L21.5 8.5 L25 9.5 L22.5 17 Z" fill="#a0673a" />
-      <ellipse cx="13.5" cy="19" rx="8" ry="4.6" fill="#a0673a" />
-      <ellipse cx="5.8" cy="16.6" rx="1.6" ry="1.1" fill="#f1dcc3" transform="rotate(-30 5.8 16.6)" />
-      {/* Bein */}
-      <g fill="#a0673a">
-        <rect x="7" y="21" width="2.2" height="8" rx="1" />
-        <rect x="10.4" y="21.5" width="2.2" height="7.5" rx="1" />
-        <rect x="15.6" y="21.5" width="2.2" height="7.5" rx="1" />
-        <rect x="19" y="21" width="2.2" height="8" rx="1" />
-      </g>
-      {/* Øre, hode og øye */}
-      <ellipse cx="22.6" cy="7.6" rx="1.8" ry="0.9" fill="#8a5530" transform="rotate(-35 22.6 7.6)" />
-      <path d="M21.5 8.5 Q24 7 28 9.4 Q29.5 10.6 28 11.6 Q25 12.6 22.8 11.6 Z" fill="#a0673a" />
-      <circle cx="24.6" cy="9.2" r="0.7" fill="#2b1a0e" />
-      {/* Rød nese */}
-      <circle cx="29" cy="10.5" r="1.7" fill="#e3262b" />
-      <circle cx="28.6" cy="10" r="0.5" fill="#fff" opacity=".7" />
     </g>
   </svg>
 )

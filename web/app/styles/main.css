@@ -335,9 +335,41 @@
       background-blend-mode: difference;
     }
   }
+
+  /* Reinsdyret på eksterne lenker (ExternalLinkDeer) løper på stedet hvil når lenken hovres eller har fokus */
+  .reinsdyr-kropp,
+  .reinsdyr-ben,
+  .reinsdyr-hode {
+    transform-box: fill-box;
+  }
+  .reinsdyr-ben {
+    transform-origin: 50% 0;
+  }
+  /* Halsen, der hodet sitter fast */
+  .reinsdyr-hode {
+    transform-origin: 20% 90%;
+  }
+  .julelenke:is(:hover, :focus-visible) .reinsdyr-ben-a {
+    animation: reinsdyr-ben 320ms ease-in-out infinite alternate;
+  }
+  .julelenke:is(:hover, :focus-visible) .reinsdyr-ben-b {
+    animation: reinsdyr-ben 320ms ease-in-out infinite alternate-reverse;
+  }
+  .julelenke:is(:hover, :focus-visible) .reinsdyr-hode {
+    animation: reinsdyr-hode 320ms ease-in-out infinite alternate;
+  }
+  .julelenke:is(:hover, :focus-visible) .reinsdyr-kropp {
+    animation: reinsdyr-hopp 160ms ease-in-out infinite alternate;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .julelenke-tekst {
       transition: none;
+    }
+    .julelenke .reinsdyr-ben,
+    .julelenke .reinsdyr-hode,
+    .julelenke .reinsdyr-kropp {
+      animation: none !important;
     }
   }
 }
@@ -495,6 +527,33 @@
   border-top-color: black;
   border-radius: 50%;
   animation: spin 1s linear infinite;
+}
+
+@keyframes reinsdyr-ben {
+  from {
+    transform: rotate(32deg);
+  }
+  to {
+    transform: rotate(-32deg);
+  }
+}
+
+@keyframes reinsdyr-hode {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes reinsdyr-hopp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.2px);
+  }
 }
 
 @keyframes spin {
